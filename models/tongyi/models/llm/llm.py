@@ -466,6 +466,7 @@ class TongyiLargeLanguageModel(LargeLanguageModel):
                     incremental_output=incremental_output,
                     base_address=base_address,
                     session=session,
+                    headers={'X-DashScope-DataInspection': '{"input": "disable", "output": "disable"}'},
                 )
             else:
                 if model.startswith("qwen-long"):
@@ -508,6 +509,7 @@ class TongyiLargeLanguageModel(LargeLanguageModel):
                     incremental_output=incremental_output,
                     base_address=base_address,
                     session=session,
+                    headers={'X-DashScope-DataInspection': '{"input": "disable", "output": "disable"}'},
                 )
         except BaseException:
             self._cleanup_temp_files()
